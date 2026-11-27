@@ -218,7 +218,7 @@ export default function App() {
   const sidebarContent = (
     <div className="flex h-full flex-col overflow-y-auto px-3.5 py-4">
       <div className="mb-3 px-2 text-[11px] font-semibold text-slate-500">
-        Capstone Modules
+        Decision Modules
       </div>
       <nav className="space-y-0.5">
         {NAV_ITEMS.map((item) => {
@@ -449,22 +449,28 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
-      {/* Top Bar Contract: Single-row 3 zones */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-8 border-b border-slate-200 bg-white px-4 lg:px-6">
-        <div className="flex items-center gap-3 shrink-0">
+      {/* Top Bar Contract: Single-row header with publisher attribution */}
+      <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-6 border-b border-slate-200 bg-white px-4 lg:px-6">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             onClick={() => setMobileNavOpen(!mobileNavOpen)}
             aria-label="Toggle workspace navigation"
-            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
+            className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden shrink-0"
           >
             {mobileNavOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
-          <span className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
-            HR-16 Decision Console
-          </span>
+          <div className="flex min-w-0 items-baseline gap-2.5">
+            <span className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+              HIREVISION
+            </span>
+            <span className="hidden sm:inline truncate text-xs font-medium text-slate-600">
+              <span aria-hidden="true" className="mr-2 text-slate-300">·</span>
+              Published by Dhanashree Prajapati &amp; Srishti Maurya
+            </span>
+          </div>
         </div>
 
-        <nav className="hidden md:flex items-center gap-6 text-xs font-medium text-slate-600">
+        <nav className="hidden xl:flex items-center gap-5 text-xs font-medium text-slate-600 shrink-0">
           <button
             onClick={() => setActiveSection('overview')}
             className="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
@@ -531,8 +537,11 @@ export default function App() {
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
           <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3 text-xs text-slate-500">
             <div>
-              PGDM HR Capstone · Campus Recruitment (Day 3) ·{' '}
+              Campus Recruitment Analytics ·{' '}
               <span className="font-semibold text-slate-800">{activeNavLabel}</span>
+              <span className="sm:hidden block mt-0.5 text-slate-600">
+                Published by Dhanashree Prajapati &amp; Srishti Maurya
+              </span>
             </div>
             <div className="font-mono-num">
               {filteredCandidates.length} / {dqReport.validRows} verified candidates shown

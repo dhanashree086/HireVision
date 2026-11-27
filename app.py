@@ -1,6 +1,5 @@
 """
-HR-16: Campus Hiring Assessment & Offer-to-Joining Yield Predictor
-PGDM HR Capstone Project - Campus Recruitment (Day 3)
+HIREVISION: Campus Hiring Assessment & Offer-to-Joining Yield Predictor
 
 Evidence-Based HR Decision Support System:
 Candidate Data -> Data Verification -> Merit Assessment -> Joining Prediction ->
@@ -266,7 +265,7 @@ def generate_synthetic_dataset(n_records: int = 150, seed: int = 42) -> pd.DataF
     prob = 1.0 / (1.0 + np.exp(-logit))
     joined_outcomes = (rng.random(n_records) < prob).astype(float)
 
-    # Last 30 records represent current Day-3 offer-stage cohort (Joined_Flag blank)
+    # Last 30 records represent current active offer-stage cohort (Joined_Flag blank)
     joined_outcomes[-30:] = np.nan
 
     candidate_ids = [f"CAND_{101 + i:03d}" for i in range(n_records)]
@@ -888,8 +887,8 @@ if "audit_signoff" not in st.session_state:
         "justification": "",
     }
 
-st.sidebar.title("HR-16 Decision Console")
-st.sidebar.caption("PGDM HR Capstone · Campus Recruitment Analytics")
+st.sidebar.title("HIREVISION")
+st.sidebar.caption("Campus Recruitment Analytics · Published by Dhanashree Prajapati & Srishti Maurya")
 
 nav_choice = st.sidebar.radio("Navigation", NAV_SECTIONS, index=0)
 
@@ -1001,10 +1000,13 @@ elif cohort_filter == "Historical Labelled Only":
 # ---------------------------------------------------------------------------
 # SECTION 1: PROJECT OVERVIEW & INTERACTIVE HR ANALYTICS DASHBOARD
 # ---------------------------------------------------------------------------
+if nav_choice != "1. Project Overview":
+    st.caption("Published by: **Dhanashree Prajapati** & **Srishti Maurya** · Campus Recruitment Analytics")
+
 if nav_choice == "1. Project Overview":
     st.title("Campus Hiring Assessment & Offer-to-Joining Yield Predictor")
     st.caption(
-        "PGDM HR Capstone Project · Evidence-Based HR Decision Support System for Day 1 Joining Yield & Offer Buffer Planning"
+        "Published by Dhanashree Prajapati & Srishti Maurya · Evidence-Based HR Decision Support System"
     )
 
     # Structured Decision Pipeline Banner
@@ -2045,7 +2047,7 @@ elif nav_choice == "10. Final HR Decision Summary":
             "Finding": f"{high_merit_n} candidates qualify as Top Talent ({top_talent_n}) or Strong Candidates.",
             "Supporting_Evidence": "Scores ≥ 70.0 on standardized Aptitude, Case Study, and Interview rubrics.",
             "Business_Implication": "Forms the primary selection pool without compromise on assessment quality.",
-            "Recommended_HR_Action": "Extend primary Day-3 offers to this cohort first.",
+            "Recommended_HR_Action": "Extend primary offers to this cohort first.",
             "Verification_Status": "Passed",
         },
         {
@@ -2084,7 +2086,7 @@ elif nav_choice == "10. Final HR Decision Summary":
             "Area": "8. Key Recruitment Risks",
             "Finding": f"Competing offer prevalence ({comp_rate:.1f}%) and low-touchpoint dropouts.",
             "Supporting_Evidence": "Observed inverse association between competing offers and historical joining.",
-            "Business_Implication": "Late offer declines create cascading hiring delays after campus Day 3.",
+            "Business_Implication": "Late offer declines create cascading hiring delays after campus drives.",
             "Recommended_HR_Action": "Monitor competing-offer candidates weekly until Day 30 confirmation.",
             "Verification_Status": "Passed" if model_bundle["sufficient_data"] else "Warning",
         },

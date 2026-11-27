@@ -303,7 +303,7 @@ export function OverviewSection({
           Campus Hiring Assessment & Offer-to-Joining Yield Predictor
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Evidence-Based HR Decision Support System · PGDM HR Capstone Project (Campus Recruitment Day 3)
+          Evidence-Based HR Decision Support System · Campus Recruitment Analytics
         </p>
       </div>
 
@@ -612,7 +612,7 @@ export function DataQualitySection({
                     </td>
                     <td className="py-1.5 text-slate-500">
                       {col === 'Joined_Flag'
-                        ? 'Blank permitted for active Day 3 offers'
+                        ? 'Blank permitted for active offers'
                         : 'Mandatory predictor'}
                     </td>
                   </tr>

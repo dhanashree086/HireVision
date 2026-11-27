@@ -621,7 +621,7 @@ export function FinalSummarySection({
       area: '3. High-Merit Candidate Count',
       finding: `${highMeritN} candidates qualify as Top Talent (${topTalentN}) or Strong Candidates.`,
       evidence: 'Composite scores ≥ 70.0 across standardized Aptitude, Case Study, and Interview rubrics.',
-      implication: 'Forms the primary Day-3 selection pool without compromising assessment standards.',
+      implication: 'Forms the primary selection pool without compromising assessment standards.',
       action: 'Extend primary offers to this cohort first before activating waitlist talent.',
       status: 'Passed' as VerificationStatus,
     },
